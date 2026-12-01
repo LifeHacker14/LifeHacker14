@@ -146,6 +146,20 @@ export function sunlight(scene, E, { col = '#FFF0D6', i = 2.6, pos = [6, 10, 6],
   return r;
 }
 
+/** night sky dressing: a glowing moon and stars (call after sky()) */
+export function moonAndStars(scene, { moon = [-40, 70, -160], size = 9 } = {}) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(size, 24, 16), new THREE.MeshBasicMaterial({ color: '#FFF6D8', toneMapped: false, fog: false })); m.position.set(...moon); scene.add(m);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex('halo', 256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(255,246,216,0.55)'); gr.addColorStop(1, 'rgba(255,246,216,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }), toneMapped: false, depthWrite: false, fog: false }));
+  halo.position.copy(m.position); halo.scale.set(size * 4, size * 4, 1); scene.add(halo);
+  const n = 500, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const a = rnd(i) * 6.28, e = 0.15 + rnd(i * 3.1) * 1.3, r = 350; pos[i * 3] = Math.cos(a) * Math.cos(e) * r; pos[i * 3 + 1] = Math.sin(e) * r; pos[i * 3 + 2] = Math.sin(a) * Math.cos(e) * r; }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: '#FFFFFF', size: 1.6, sizeAttenuation: false, toneMapped: false, fog: false })));
+  return m;
+}
+const NIGHT_SKY = { top: '#0B1440', horizon: '#3A4FA0', ground: '#2A3570' };
+const NIGHT_SUN = { col: '#9FB6FF', i: 1.3, sky: '#4A5CB0', ground: '#2A2440', hemi: 0.75, env: 0.12 };
+
 // ---------- reusable bits ----------
 export function hills(scene, { col = '#79C25A', z = -90, list } = {}) {
   const g = new THREE.Group(); scene.add(g);
@@ -176,10 +190,11 @@ export function wire(a, b, sag = 0.6, col = '#2A2A33') {
   const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; const p = new THREE.Vector3().lerpVectors(a, b, t); p.y -= Math.sin(t * Math.PI) * sag; pts.push(p); }
   const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.015, 4), new THREE.MeshBasicMaterial({ color: col })); return m;
 }
-export function lamp() {
+export function lamp(lit = false) {
   const g = new THREE.Group(), m = mat({ color: '#2E3A35', metalness: 0.3, roughness: 0.5 });
   cyl(0.05, 0.07, 3.2, m, 0, 1.6, 0, g, 8); cyl(0.18, 0.1, 0.3, m, 0, 3.3, 0, g, 8);
-  const b = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 8), new THREE.MeshStandardMaterial({ color: '#FFF3C8', emissive: '#FFE7A0', emissiveIntensity: 0.6 })); b.position.y = 3.15; g.add(b);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 8), new THREE.MeshStandardMaterial({ color: '#FFF3C8', emissive: '#FFE7A0', emissiveIntensity: lit ? 3 : 0.6 })); b.position.y = 3.15; g.add(b);
+  if (lit) { const pl = new THREE.PointLight('#FFC97A', 9, 9, 1.6); pl.position.y = 3.0; g.add(pl); }
   return g;
 }
 export function barrel() { const g = new THREE.Group(); cyl(0.33, 0.33, 0.8, mat({ color: '#9A6337', map: T.planks('#9A6337') }), 0, 0.4, 0, g, 16); [0.12, 0.68].forEach((y) => cyl(0.345, 0.345, 0.05, mat({ color: '#3A3A3F', metalness: 0.4 }), 0, y, 0, g, 16)); return g; }
@@ -224,13 +239,13 @@ const SHOPS = [['BAKERY', '#C9603F', 'brick', '#D8343F'], ['GENERAL STORE', '#6F
   ['BANK', '#C7B79A', 'brick', null], ['PHARMACY', '#5FA39A', 'wood', '#D8343F'], ['SHOES', '#D9A34A', 'wood', null], ['THEATER', '#A3485A', 'brick', '#F2C230']];
 
 /** a small-town main street running along -z. The road is x -4..4; boardwalks x ±4..6; shop fronts at x ±6. */
-export function mainStreet(E, { len = 70, people = true, cars = true, dusk = false, shops = SHOPS } = {}) {
+export function mainStreet(E, { len = 70, people = true, cars = true, dusk = false, night = false, shops = SHOPS } = {}) {
   const buildings = [];
   const scene = new THREE.Scene();
-  sky(scene, dusk ? { top: '#3B3F8F', horizon: '#F59C6B' } : {});
-  const sun = sunlight(scene, E, dusk ? { col: '#FFB27A', i: 2.0, pos: [-8, 5, -14], sky: '#B9A2D8', ground: '#7A4A3A', hemi: 0.9 } : { pos: [9, 13, 5], box: 16 });
-  clouds(scene, [[-30, 26, -100, 16], [20, 34, -110, 20], [55, 22, -90, 12], [-60, 30, -80, 14], [5, 20, -70, 9]], dusk ? '#FFC9B0' : '#FFFFFF');
-  hills(scene, { z: -len - 30 });
+  sky(scene, night ? NIGHT_SKY : dusk ? { top: '#3B3F8F', horizon: '#F59C6B' } : {}); if (night) moonAndStars(scene, { moon: [-30, 60, -150] });
+  const sun = night ? sunlight(scene, E, { ...NIGHT_SUN, pos: [-8, 12, -10], box: 16 }) : sunlight(scene, E, dusk ? { col: '#FFB27A', i: 2.0, pos: [-8, 5, -14], sky: '#B9A2D8', ground: '#7A4A3A', hemi: 0.9 } : { pos: [9, 13, 5], box: 16 });
+  if (!night) clouds(scene, [[-30, 26, -100, 16], [20, 34, -110, 20], [55, 22, -90, 12], [-60, 30, -80, 14], [5, 20, -70, 9]], dusk ? '#FFC9B0' : '#FFFFFF');
+  hills(scene, { z: -len - 30, col: night ? '#2F5A4A' : undefined });
   const road = new THREE.Mesh(new THREE.PlaneGeometry(8, len + 40), mat({ map: T.dirt('#C98A52', [2, (len + 40) / 8]) })); road.rotation.x = -Math.PI / 2; road.position.set(0, 0, -len / 2 + 10); road.receiveShadow = true; scene.add(road);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), mat({ map: T.grass('#79C25A', [60, 60]) })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.receiveShadow = true; scene.add(ground);
   [-1, 1].forEach((s) => {
@@ -246,7 +261,7 @@ export function mainStreet(E, { len = 70, people = true, cars = true, dusk = fal
       z -= w + 0.15;
     }
     for (let zz = 4; zz > -len; zz -= 12) { const p = pole(7.5); p.position.set(s * 4.4, 0, zz); scene.add(p); }
-    for (let zz = -2; zz > -len; zz -= 16) { const l = lamp(); l.position.set(s * 4.3, 0.18, zz); scene.add(l); }
+    for (let zz = -2; zz > -len; zz -= 16) { const l = lamp(night); l.position.set(s * 4.3, 0.18, zz); scene.add(l); }
   });
   for (let zz = 4; zz > -len + 12; zz -= 12) [-1, 1].forEach((s) => [-0.8, -0.3, 0.3, 0.8].forEach((dx) => scene.add(wire(new THREE.Vector3(s * 4.4 + dx, 6.95, zz), new THREE.Vector3(s * 4.4 + dx, 6.95, zz - 12), 0.45))));
   for (let zz = -6; zz > -len; zz -= 22) scene.add(bunting(new THREE.Vector3(-4.4, 6.2, zz), new THREE.Vector3(4.4, 6.2, zz - 2)));
@@ -255,6 +270,7 @@ export function mainStreet(E, { len = 70, people = true, cars = true, dusk = fal
   if (cars) [[2, -14, '#2C3A4A'], [-2, -30, '#7A2E2E'], [2, -44, '#2E5A44']].forEach(([x, z, c]) => { const v = car(c); v.position.set(x, 0, z); if (x < 0) v.rotation.y = Math.PI; scene.add(v); carsList.push(v); });
   const crowd = people ? extras(scene, [[-5.3, -6], [5.0, -10, 2], [-5.0, -15], [5.4, -18, 4], [-5.4, -24, 3], [4.9, -31, 5], [-5.0, -36, 6], [5.3, -42, 7], [-5.2, -48, 1]]) : [];
   if (dusk) crowd.forEach((p) => p.tint('#D9B9C9'));
+  if (night) crowd.forEach((p) => p.tint('#AFB8E0'));
   return { scene, sun, people: crowd, cars: carsList, buildings, faceAll(cam) { crowd.forEach((p) => p.face(cam)); } };
 }
 
@@ -308,17 +324,17 @@ export function interior(E, { w = 8, depth = 7, h = 4.2, wall = '#9E2E3A', motif
 }
 
 /** grass, hills, a fence, trees, flowers. sunset: true = pink/orange evening */
-export function meadow(E, { sunset = false, flowers = true, fenceOn = true, treesOn = true } = {}) {
+export function meadow(E, { sunset = false, night = false, flowers = true, fenceOn = true, treesOn = true } = {}) {
   const scene = new THREE.Scene();
-  sky(scene, sunset ? { top: '#5B4FA8', horizon: '#FF9E6E' } : { top: '#3D8EE0', horizon: '#CBEAF8' });
-  const sun = sunlight(scene, E, sunset ? { col: '#FFB27A', i: 2.4, pos: [-12, 4, -18], sky: '#C9A6E0', ground: '#6A4A3A', hemi: 1.0, box: 14 } : { pos: [8, 12, 6], box: 14 });
-  clouds(scene, [[-30, 22, -90, 14], [25, 30, -100, 18], [60, 18, -80, 11], [-5, 16, -60, 8]], sunset ? '#FFB8A0' : '#FFFFFF');
+  sky(scene, night ? NIGHT_SKY : sunset ? { top: '#5B4FA8', horizon: '#FF9E6E' } : { top: '#3D8EE0', horizon: '#CBEAF8' }); if (night) moonAndStars(scene);
+  const sun = night ? sunlight(scene, E, { ...NIGHT_SUN, pos: [-10, 14, -8], box: 14 }) : sunlight(scene, E, sunset ? { col: '#FFB27A', i: 2.4, pos: [-12, 4, -18], sky: '#C9A6E0', ground: '#6A4A3A', hemi: 1.0, box: 14 } : { pos: [8, 12, 6], box: 14 });
+  if (!night) clouds(scene, [[-30, 22, -90, 14], [25, 30, -100, 18], [60, 18, -80, 11], [-5, 16, -60, 8]], sunset ? '#FFB8A0' : '#FFFFFF');
   const geo = new THREE.PlaneGeometry(200, 200, 100, 100); const p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, Math.sin(x * 0.08) * 0.6 + Math.cos(y * 0.06 + 1) * 0.8 + (Math.abs(x) < 6 && Math.abs(y) < 10 ? 0 : 0)); }
   geo.computeVertexNormals();
-  const ground = new THREE.Mesh(geo, mat({ map: T.grass(sunset ? '#7DB55A' : '#6DBB4A', [50, 50]) })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.5; ground.receiveShadow = true; scene.add(ground);
-  const flat = new THREE.Mesh(new THREE.CircleGeometry(12, 48), mat({ map: T.grass(sunset ? '#7DB55A' : '#6DBB4A', [6, 6]) })); flat.rotation.x = -Math.PI / 2; flat.receiveShadow = true; scene.add(flat);
-  hills(scene, { z: -70, col: sunset ? '#86B860' : '#79C25A' });
+  const ground = new THREE.Mesh(geo, mat({ map: T.grass(night ? '#3E7A4E' : sunset ? '#7DB55A' : '#6DBB4A', [50, 50]) })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.5; ground.receiveShadow = true; scene.add(ground);
+  const flat = new THREE.Mesh(new THREE.CircleGeometry(12, 48), mat({ map: T.grass(night ? '#3E7A4E' : sunset ? '#7DB55A' : '#6DBB4A', [6, 6]) })); flat.rotation.x = -Math.PI / 2; flat.receiveShadow = true; scene.add(flat);
+  hills(scene, { z: -70, col: night ? '#2F5A4A' : sunset ? '#86B860' : '#79C25A' });
   (treesOn ? [[-7, -9, 'round'], [8, -14, 'round'], [-14, -20, 'cypress'], [-11, -22, 'cypress'], [14, -26, 'cypress'], [17, -25, 'cypress']] : []).forEach(([x, z, k], i) => { const t = tree(1.1 + rnd(i) * 0.4, '#4E9A3C', k); t.position.set(x, 0, z); scene.add(t); });
   if (fenceOn) { const f = fence(16); f.position.set(-8, 0, -6); scene.add(f); }
   if (flowers) {

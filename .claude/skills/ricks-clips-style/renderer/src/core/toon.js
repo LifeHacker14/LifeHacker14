@@ -4,7 +4,7 @@
 //   drawToon(g, look, st)   draws one character into any 2D context, in a 512 x 1024 box (feet at y 1000)
 //   new Toon(look, { height })  a 3D cut-out:  .set(st) every frame, .face(camera), .group (position it), .tint(col)
 //
-// look = { body: '#E8734A', shade?, pattern: 'plain'|'check'|'stripes'|'overalls'|'vest'|'apron', patCol,
+// look = { body: '#E8734A', shade?, hair: 'none'|'bob'|'side'|'quiff'|'curly'|'long'|'spiky', hairCol, pattern: 'plain'|'check'|'stripes'|'overalls'|'vest'|'apron', patCol,
 //          hat: 'none'|'cap'|'bowler'|'boater'|'beanie'|'visor'|'tophat'|'bun'|'flower', hatCol, band,
 //          neck: 'none'|'bowtie'|'tie'|'scarf'|'collar', neckCol, dots,
 //          extra: ['mustache','glasses','freckles','blush','pencil','monocle'], head: '#F7F7FA' }
@@ -105,6 +105,7 @@ export function drawToon(g, look = {}, st = {}) {
   g.fillStyle = shadeOf(L.head, 0.9); g.beginPath(); g.arc(hx + 52, hy + 44, r, 0, Math.PI * 2); g.rect(hx - 400, hy - 400, 800, 800); g.fill('evenodd');
   g.restore();
   g.strokeStyle = INK; g.lineWidth = LW + 1; g.stroke(head);
+  drawHair(g, L, hx, hy, r);
   drawFace(g, L, S, hx, hy);
   drawHat(g, L, hx, hy, r);
   g.restore();
@@ -233,6 +234,43 @@ function drawFace(g, L, S, hx, hy) {
   if (L.extra.includes('pencil')) { g.save(); g.translate(hx + 132, hy - 50); g.rotate(-0.5); g.fillStyle = '#F2C230'; g.fillRect(-8, -60, 16, 120); g.fillStyle = '#E58A9A'; g.fillRect(-8, -70, 16, 14); g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(-8, -70, 16, 130); g.restore(); }
   if (S.sweat || m === 'worried') { const k = S.sweat ?? 1; g.globalAlpha = Math.min(1, k); g.fillStyle = '#8FD3F4'; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); const sx = hx + 104, sy = hy - 70; g.moveTo(sx, sy - 26); g.quadraticCurveTo(sx + 18, sy, sx, sy + 12); g.quadraticCurveTo(sx - 18, sy, sx, sy - 26); g.fill(); g.stroke(); g.globalAlpha = 1; }
   if (S.tears || m === 'sad') { g.fillStyle = '#8FD3F4'; [-1, 1].forEach((s) => { g.beginPath(); g.ellipse(hx + s * (ex + 6), ey + 40, 7, 14, 0, 0, 7); g.fill(); }); }
+}
+
+// hair: a flat cap of colour over the top of the head (Ricks Clips look). L.hair: bob | side | quiff | curly | long | spiky
+function drawHair(g, L, hx, hy, r) {
+  if (!L.hair || L.hair === 'none') return;
+  const c = L.hairCol || '#6B4A3A', top = hy - r;
+  g.save(); g.fillStyle = c; g.strokeStyle = INK; g.lineWidth = LW; g.lineJoin = 'round';
+  const p = new Path2D();
+  if (L.hair === 'bob' || L.hair === 'long') {
+    const low = L.hair === 'long' ? hy + r * 0.75 : hy + r * 0.12;
+    p.moveTo(hx - r * 1.04, low); p.bezierCurveTo(hx - r * 1.12, hy - r * 0.9, hx - r * 0.5, top - r * 0.12, hx, top - r * 0.1);
+    p.bezierCurveTo(hx + r * 0.5, top - r * 0.12, hx + r * 1.12, hy - r * 0.9, hx + r * 1.04, low);
+    p.lineTo(hx + r * 0.84, low); p.bezierCurveTo(hx + r * 0.86, hy - r * 0.2, hx + r * 0.7, hy - r * 0.42, hx + r * 0.42, hy - r * 0.44);
+    p.bezierCurveTo(hx + r * 0.1, hy - r * 0.36, hx - r * 0.2, hy - r * 0.5, hx - r * 0.5, hy - r * 0.42);
+    p.bezierCurveTo(hx - r * 0.78, hy - r * 0.36, hx - r * 0.86, hy - r * 0.2, hx - r * 0.84, low); p.closePath();
+  } else if (L.hair === 'side') {
+    p.moveTo(hx - r * 1.02, hy - r * 0.05); p.bezierCurveTo(hx - r * 1.1, hy - r * 0.95, hx - r * 0.4, top - r * 0.14, hx + r * 0.2, top - r * 0.08);
+    p.bezierCurveTo(hx + r * 0.8, top, hx + r * 1.1, hy - r * 0.7, hx + r * 1.02, hy - r * 0.1);
+    p.bezierCurveTo(hx + r * 0.9, hy - r * 0.45, hx + r * 0.6, hy - r * 0.55, hx + r * 0.25, hy - r * 0.52);
+    p.bezierCurveTo(hx - r * 0.2, hy - r * 0.5, hx - r * 0.55, hy - r * 0.62, hx - r * 0.82, hy - r * 0.4);
+    p.lineTo(hx - r * 0.86, hy - r * 0.05); p.closePath();
+  } else if (L.hair === 'quiff') {
+    p.moveTo(hx - r * 0.98, hy - r * 0.2); p.bezierCurveTo(hx - r * 1.0, hy - r * 0.9, hx - r * 0.5, top - r * 0.05, hx - r * 0.1, top - r * 0.05);
+    p.bezierCurveTo(hx + r * 0.2, top - r * 0.5, hx + r * 0.9, top - r * 0.45, hx + r * 0.95, top + r * 0.05);
+    p.bezierCurveTo(hx + r * 1.08, hy - r * 0.6, hx + r * 1.0, hy - r * 0.3, hx + r * 0.98, hy - r * 0.2);
+    p.bezierCurveTo(hx + r * 0.6, hy - r * 0.55, hx - r * 0.4, hy - r * 0.6, hx - r * 0.98, hy - r * 0.2); p.closePath();
+  } else if (L.hair === 'spiky') {
+    p.moveTo(hx - r * 0.98, hy - r * 0.25);
+    for (let i = 0; i <= 8; i++) { const a = Math.PI + (i / 8) * Math.PI, rr = i % 2 ? r * 1.22 : r * 1.0; p.lineTo(hx + Math.cos(a) * rr, hy - r * 0.15 + Math.sin(a) * rr * 0.92); }
+    p.bezierCurveTo(hx + r * 0.6, hy - r * 0.55, hx - r * 0.6, hy - r * 0.55, hx - r * 0.98, hy - r * 0.25); p.closePath();
+  } else if (L.hair === 'curly') {
+    for (let i = 0; i < 9; i++) { const a = Math.PI * 0.95 + (i / 8) * Math.PI * 1.1; p.moveTo(hx + Math.cos(a) * r * 0.92 + r * 0.3, hy - r * 0.1 + Math.sin(a) * r * 0.9); p.arc(hx + Math.cos(a) * r * 0.92, hy - r * 0.1 + Math.sin(a) * r * 0.9, r * 0.3, 0, Math.PI * 2); }
+  }
+  g.fill(p); g.stroke(p);
+  if (L.hair === 'bob' || L.hair === 'side' || L.hair === 'long') { g.strokeStyle = shadeOf(c, 0.6); g.lineWidth = 5; g.beginPath(); g.moveTo(hx + r * 0.1, top + r * 0.02); g.quadraticCurveTo(hx + r * 0.05, top + r * 0.25, hx + r * 0.12, hy - r * 0.48); g.stroke(); }
+  g.globalAlpha = 0.25; g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(hx - r * 0.45, top + r * 0.25, r * 0.22, r * 0.08, -0.5, 0, 7); g.fill();
+  g.restore();
 }
 
 function drawHat(g, L, hx, hy, r) {

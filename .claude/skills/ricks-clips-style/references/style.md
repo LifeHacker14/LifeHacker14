@@ -14,7 +14,8 @@ Sheet: `style-sheet.png`.
 - **Faces do the acting.** Change the mood on the beat: `smug` when someone's clever,
   `shock` on the reveal, `laugh` / `happy` for the payoff, `worried` + `sweat` for
   trouble. Blink with `blink(t)`, talk with `talk(t)`.
-- One hat + one neck thing per character; same look all video. Kids: `kid: true`
+- **Hair (competitor look):** most characters get `hair: bob|side|quiff|curly|long|spiky` + `hairCol`, some a skin-tone `head` (e.g. '#F2E2D2'). One hat OR hair style + one neck thing per character; same look all video. Every video gets its own cast.
+- **Night scenes:** `mainStreet(E, { night: true })` / `meadow(E, { night: true })` give a deep-blue sky, moon, stars and lit lamps; tint people with `.tint('#C4CCEE')` so faces don't glow. Use night/sunset/spotlight moods often, not only midday sun. Kids: `kid: true`
   (short legs) and `height: 1.4`.
 - Camera always moving: push-ins, pans, crane-downs, a punch-in on the reveal word.
   New shot every 1.5-3 s.
