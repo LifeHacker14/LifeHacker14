@@ -10,6 +10,8 @@ animated shots, sound and music, rendered to MP4. **Everything is code**: three.
 2D cartoon cut-outs, headless Chrome capture, ffmpeg, a local voice, local Whisper word
 timing, numpy sound. No AI images or video, no API keys, no credits.
 
+**Before picking a topic or planning a look, read `references/competitor-playbook.md`** (what the real Ricks Clips channel does, what works, how we beat it, titles already used).
+
 `SKILL` = the folder this file is in. Projects live in `~/faceless-shorts/<short-name>/`.
 The working renderer is bundled in `renderer/` — it renders as-is. **Read
 `references/style.md` in full before planning any video.**
