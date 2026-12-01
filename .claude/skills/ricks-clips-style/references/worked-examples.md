@@ -39,3 +39,16 @@ Children"); Wikipedia ("Charlotte May Pierstorff"); USPS Publication 52 / DMM 52
 (day-old poultry still mailable today). Voice: Kokoro `am_michael` x1.05, music
 `bounce`. QA fix on this build: a porch post crossed grandma's face in one shot —
 camera moved, face clear.
+
+## 2. English — "Why Japanese Train Drivers Point at Nothing" (master-playbook build)
+
+First build on the master-playbook spec: 64 s, 234 words, `am_eric` x1.18, 7-beat script, ~27 shots,
+day → dusk lighting, a 2D brain "mechanism" shot, a ramen-bet comic thread with a callback ending.
+Files: `examples/point-and-call.script.json` + `examples/point-and-call.shots.js`.
+Reusable pieces inside the shots file (copy what a new video needs): `signalPost()` (green/yellow/red),
+`modernTrain()`, `platform(name)`, `cab()` (driver's cab with live speedometer + clock dials),
+`city(scene, {dusk})` (Tokyo blocks with lit windows and shop signs), `bubble()` thought cloud,
+`shout()` comic burst, `chart()` bar chart, `receipt()`, `brainScene()` mechanism diagram.
+QA lessons: a seat back hid the driver (cut-outs hide behind boxes like real objects); in a narrow
+cab keep both people inside ±16° of the look direction at fov 58; never put the camera inside the
+city blocks (they sit 9-18 m from the track).

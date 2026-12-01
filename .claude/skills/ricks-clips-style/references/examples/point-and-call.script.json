@@ -1,0 +1,133 @@
+{
+ "title": "Why Japanese Train Drivers Point at Nothing",
+ "voice": "am_eric",
+ "speed": 1.18,
+ "lead": 0.0,
+ "outro": 0.6,
+ "gap": 0.1,
+ "music": "bounce",
+ "sources": [
+  "Wikipedia, 'Pointing and calling' (shisa kanko): a method of avoiding mistakes by pointing at important indicators and calling out their status; originated in Japan in the early 1900s; a 1994 Railway Technical Research Institute study found it reduced mistakes by almost 85 percent on a simple task; New York City Subway conductors point at a black-and-white 'zebra board' before opening the doors, introduced in 1996 after doors were opened in tunnels.",
+  "Characters and the ramen bet are a dramatisation; the method, the study and the New York board are real."
+ ],
+ "lines": [
+  {
+   "text": "A train driver in Tokyo pointed at an empty track"
+  },
+  {
+   "text": "and shouted at it."
+  },
+  {
+   "text": "You see, an American engineer is riding along"
+  },
+  {
+   "text": "to learn why Japanese trains are never late,"
+  },
+  {
+   "text": "and so far, he's watching a man point at everything."
+  },
+  {
+   "text": "The signal."
+  },
+  {
+   "text": "Green!"
+  },
+  {
+   "text": "The clock."
+  },
+  {
+   "text": "On time!"
+  },
+  {
+   "text": "The speedometer."
+  },
+  {
+   "text": "Eighty!"
+  },
+  {
+   "text": "The engineer leans over and whispers to the conductor,"
+  },
+  {
+   "text": "is he okay?"
+  },
+  {
+   "text": "And the conductor just points at him."
+  },
+  {
+   "text": "Visitor!"
+  },
+  {
+   "text": "So he bets the driver a bowl of ramen"
+  },
+  {
+   "text": "that he can drive the whole line without pointing at a thing."
+  },
+  {
+   "text": "First two stations, perfect stops,"
+  },
+  {
+   "text": "and he's already picking his ramen toppings."
+  },
+  {
+   "text": "But by the tenth,"
+  },
+  {
+   "text": "his eyes are doing that thing where you read a whole page and remember nothing."
+  },
+  {
+   "text": "Then, he glides right past a red signal."
+  },
+  {
+   "text": "The driver's hand shoots out, slams the brake,"
+  },
+  {
+   "text": "and points."
+  },
+  {
+   "text": "Red!"
+  },
+  {
+   "text": "The engineer was looking right at it."
+  },
+  {
+   "text": "Well, looking isn't the same as noticing."
+  },
+  {
+   "text": "After enough boring miles, your eyes keep looking"
+  },
+  {
+   "text": "while your brain quietly wanders off."
+  },
+  {
+   "text": "But when you point and say it out loud,"
+  },
+  {
+   "text": "your hand and your mouth drag your brain back to check."
+  },
+  {
+   "text": "In 1994, Japanese railway researchers tested it,"
+  },
+  {
+   "text": "and it cut mistakes by almost eighty-five percent.",
+   "caps": "and it | cut | mistakes | by almost | 85 percent."
+  },
+  {
+   "text": "Today, even New York subway conductors"
+  },
+  {
+   "text": "point at a striped board before they open the doors."
+  },
+  {
+   "text": "And the engineer paid for the ramen,"
+  },
+  {
+   "text": "pointed at the bill,"
+  },
+  {
+   "text": "and shouted,"
+  },
+  {
+   "text": "Expensive!"
+  }
+ ]
+}
