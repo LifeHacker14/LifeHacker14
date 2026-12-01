@@ -4,7 +4,7 @@
 import { ctx, clamp, lerp, seg, eob } from './lib.js';
 import { T, lineWords } from './timing.js';
 
-export const CAP = { y: 1355, size: 74, maxW: 940 };   // competitor: ~70% down, modest size
+export const CAP = { y: 1480, size: 66, maxW: 900 };   // lower third, clear of faces but above the Shorts UI (title area starts ~1600)
 let caps = [];
 const SHORT = /^(a|an|the|to|of|in|on|at|by|and|but|or|so|is|it|he|she|we|i|his|her|my|no|up|for|was)$/i;
 
@@ -46,7 +46,7 @@ export function captionText(text, x = 540, y = CAP.y, sc = 1) {
   const fit = Math.min(1, CAP.maxW / ctx.measureText(text).width);
   ctx.translate(x, y); ctx.scale(sc * fit, sc * fit); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillText(text, 3, 9);
-  ctx.lineWidth = 13; ctx.strokeStyle = '#0B0B10'; ctx.strokeText(text, 0, 0);
+  ctx.lineWidth = 12; ctx.strokeStyle = '#0B0B10'; ctx.strokeText(text, 0, 0);
   ctx.fillStyle = '#FFFFFF'; ctx.fillText(text, 0, 0);
   ctx.restore();
 }

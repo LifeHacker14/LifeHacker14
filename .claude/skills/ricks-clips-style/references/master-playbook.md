@@ -111,7 +111,9 @@ people (target fixation, Benford's law, reaction vs decision, pink cells), "only
 1–2 words at a time, exactly as spoken (lowercase except sentence starts and names), white, rounded
 heavy sans-serif, black outline + soft shadow, centred about 70% down (y ≈ 1355 of 1920), modest size
 (~70 px cap height at 1080 wide). Every frame doubles as the thumbnail, so the caption word must read
-well in any frame. → our `captions.js`: `CAP = { y: 1355, size: 74 }`.
+well in any frame. **Owner's call (2026-12): keep ours lower, in the lower third — `CAP = { y: 1480, size: 66 }`** — clear of faces, still above the Shorts title/UI area (starts ~1600).
+
+**Thumbnails:** they never design one. The thumbnail is a frame of the video (matched for 29 videos: chosen anywhere from the first frame to 97% in, most often 35–65%). Always a character close-up or two-shot with a strong expression, inside the story's world, caption word visible, no extra text. → Deliver 3 candidate frames (1080x1920) per video: the funniest reaction, the turn, and a clear two-shot; the owner picks one in YouTube's thumbnail frame picker or uploads it.
 
 ## 7. Audio
 
