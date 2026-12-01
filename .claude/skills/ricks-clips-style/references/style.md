@@ -17,16 +17,15 @@ Sheet: `style-sheet.png`.
 - **Hair (competitor look):** most characters get `hair: bob|side|quiff|curly|long|spiky` + `hairCol`, some a skin-tone `head` (e.g. '#F2E2D2'). One hat OR hair style + one neck thing per character; same look all video. Every video gets its own cast.
 - **Night scenes:** `mainStreet(E, { night: true })` / `meadow(E, { night: true })` give a deep-blue sky, moon, stars and lit lamps; tint people with `.tint('#C4CCEE')` so faces don't glow. Use night/sunset/spotlight moods often, not only midday sun. Kids: `kid: true`
   (short legs) and `height: 1.4`.
-- Camera always moving: push-ins, pans, crane-downs, a punch-in on the reveal word.
-  New shot every 1.5-3 s.
-- Bright midday sun outside, warm bulbs inside, pink sunset for endings or flashbacks.
+- Camera always moving: push-ins, pans, crane-downs, low/high angles, dutch tilts, POV shots, a punch-in on the reveal word. New shot about every 2.3 s, 3-4 shots in the first 5 s. 6-10 distinct locations per video, and one cut-away / cross-section shot that shows the mechanism at the reveal (see master-playbook §5).
+- Lighting follows the story: day → sunset → deep-blue night → sunrise; warm bulbs, spotlights and neon inside. Most videos need at least one night scene.
 - Captions: one word at a time (short words pair up: "a single"), white Inter Black
   with a black edge and soft shadow, centre screen (y 1340). No colour highlight.
   Words keep their punctuation.
 - Story shape: open on the most surprising fact ("they mailed their daughter"), then
   "See, ..." rewind and explain the trick step by step, one picture per clause, short
   reaction beats, end on a punchline that flips the start.
-- Narration: upbeat storyteller, `am_michael` x1.05. Music `"bounce"` (light comedy).
+- Narration: bright, expressive storyteller, `am_eric` x1.18 (~222 words/min, matches the competitor); voice starts at 0.0 s. Music `"bounce"` (light comedy).
   Lots of small sounds: `pop`, `plop`, `boing`, `stamp`, `ding`, `chirp`, `chug`,
   `whoosh` on cuts.
 - True stories only, checked against good sources (museums, encyclopaedias, major

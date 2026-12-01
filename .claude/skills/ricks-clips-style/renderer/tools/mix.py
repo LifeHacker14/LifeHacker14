@@ -184,10 +184,10 @@ if mus and mus != 'none':
     m = music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else music_bounce() if mus == 'bounce' else None
     if m is None:
         a = load_audio(P / mus)[:N]; m = np.zeros(N); m[:len(a)] = a.mean(1); m /= np.abs(m).max() + 1e-9
-    m = np.stack([m, m], 1) * db(-24 if voice is not None else -20)
+    m = np.stack([m, m], 1) * db(-18 if voice is not None else -16)   # competitor: music bed only ~6 dB under the voice
     if voice is not None:                                                        # duck under the voice
         lev = np.abs(voice.mean(1)); lev = signal.lfilter([1 - 0.9995], [1, -0.9995], lev); lev /= lev.max() + 1e-9
-        m *= (1 - 0.55 * np.clip(lev * 3, 0, 1))[:, None]
+        m *= (1 - 0.4 * np.clip(lev * 3, 0, 1))[:, None]
     mix += m
 # effects
 for c in cj['cues']:
@@ -201,4 +201,8 @@ for c in cj['cues']:
 mix = np.tanh(mix * 1.2) / 1.2
 mix *= db(-1) / (np.abs(mix).max() + 1e-9)
 wavfile.write(P / 'data/mix.wav', SR, (mix * 32767).astype(np.int16))
+# loudness: -14 LUFS like the competitor (YouTube's reference level)
+import subprocess, shutil
+tmp = P / 'data/mix_ln.wav'
+if subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(P / 'data/mix.wav'), '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', str(SR), str(tmp)]).returncode == 0: shutil.move(tmp, P / 'data/mix.wav')
 print(f"data/mix.wav: {DUR:.2f} s · voice: {'yes' if voice is not None else 'NO (captions-only)'} · music: {mus} · {len(cj['cues'])} cues")

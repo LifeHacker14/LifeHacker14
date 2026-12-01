@@ -10,7 +10,7 @@ animated shots, sound and music, rendered to MP4. **Everything is code**: three.
 2D cartoon cut-outs, headless Chrome capture, ffmpeg, a local voice, local Whisper word
 timing, numpy sound. No AI images or video, no API keys, no credits.
 
-**Before picking a topic or planning a look, read `references/competitor-playbook.md`** (what the real Ricks Clips channel does, what works, how we beat it, titles already used).
+**Read `references/master-playbook.md` before writing any script — it is the binding spec** (built from watching, transcribing and measuring the competitor's 30 latest videos: script beats, length, speech rate, voice, captions, shots, audio). `references/competitor-playbook.md` has the channel history and every title they already used.
 
 `SKILL` = the folder this file is in. Projects live in `~/faceless-shorts/<short-name>/`.
 The working renderer is bundled in `renderer/` — it renders as-is. **Read
@@ -70,8 +70,8 @@ Do not change the links, do not drop this section when copying the skill.
 ## 1. Intake (ONE message, defaults filled in)
 
 Ask only what's unknown, all at once: topic (or "you pick 3 ideas"), a link to a short
-whose format they like (optional), length (default ~30 s), language: **English**
-(Kokoro `am_michael`), voiceover mode: **AI voice** (default) · **their own
+whose format they like (optional), length (default **~60 s**, 210-240 words), language: **English**
+(Kokoro **`am_eric`**, speed 1.18), voiceover mode: **AI voice** (default) · **their own
 recording** (they record after seeing the script; `words.py --audio`) · **captions-only**
 (no voice yet; `estimate.py`), music (built-in bed `bounce` · none · their own
 royalty-free file), end line / handle. "Just go" = the defaults.
@@ -86,13 +86,14 @@ and wait.
 
 **Script rules.** Write it the way a person actually talks to a friend: full, flowing
 sentences with connecting words ("Well,", "where", "but", "so", "which means"), not a
-list of short caption-like statements. ~90-110 words for 35 s. **A line is a CUT, not a
-sentence**: split each sentence into 1-3 lines at natural pauses (commas, "and",
-"where"), so the picture changes every 1.5-3.5 s while the voice keeps flowing
-(voice.py speaks each whole sentence in one pass). **Story shape (the Ricks Clips shape):**
-open on the most surprising fact ("they mailed their daughter"), then "See, ..." rewind
-and explain the trick step by step, one picture per clause, short reaction beats, end on
-a punchline that flips the start. Write numbers as they're said ("seven"). Read it out
+list of short caption-like statements. **210-240 words for ~60 s** (never under 45 s). **A line is a CUT, not a
+sentence**: split each sentence into 2-3 lines at natural pauses (commas, "and",
+"where"), so the picture changes about every 2.3 s while the voice keeps flowing
+(voice.py speaks each whole sentence in one pass). **Story shape: follow the 7 beats in
+`references/master-playbook.md` §2** — cold-open bizarre action → "You see," context →
+everyone mocks it (one funny dialogue line) → escalation in threes with a comic side
+character → the turn → second "You see," real-mechanism reveal with an everyday comparison →
+short callback ending. A real concept dramatised as a story with characters, not a dry explainer. Write numbers as they're said ("seven"). Read it out
 loud in your head: if it sounds like captions, rewrite it.
 
 **Originality — read this before picking a topic.** Retell **facts** in your own words,
@@ -111,7 +112,7 @@ disagree on a number, use the one most of them give and keep the wording simple.
    `~/faceless-shorts/<short-name>/`.
 2. Write `script.json` (lines + caps + gaps; see `references/style.md` §1 and
    `renderer/script.json` for the exact format). Fields: `title`, `voice`
-   (`am_michael`), `speed` (1.05), `lead`, `outro`, `gap`, `music` (`bounce`),
+   (`am_eric`), `speed` (1.18), `lead` (0.0), `outro` (0.6), `gap` (0.1), `music` (`bounce`),
    `sources`, `lines` (each with `text`, optional `caps`, optional `gap`).
 3. Timing — `SKILL/scripts/py SKILL/scripts/voice.py <proj>` then
    `SKILL/scripts/py SKILL/scripts/words.py <proj>` (own recording:

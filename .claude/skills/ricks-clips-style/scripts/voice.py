@@ -4,7 +4,7 @@
   scripts/py scripts/voice.py --list             voices that narrate well
   scripts/py scripts/voice.py --download         only fetch the model files (~340 MB, once)
 
-script.json: { "voice": "am_michael", "speed": 1.05, "lead": 0.45, "outro": 0.9, "gap": 0.32,
+script.json: { "voice": "am_eric", "speed": 1.18, "lead": 0.0, "outro": 0.6, "gap": 0.1,
                "lines": [ { "text": "What if you swallow gum?", "caps": "...", "gap": 0.3 }, ... ] }
 One line = one CUT, not one sentence: a sentence can run across several lines ("It slides down your throat and lands
 in your stomach," / "where acid gets to work on it."). Lines are grouped into whole sentences and each sentence is
@@ -24,7 +24,8 @@ FILES = {
     'voices-v1.0.bin': 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin',
 }
 GOOD = {
-    'am_michael': 'US male, steady explainer (default)', 'am_puck': 'US male, lively, playful', 'am_fenrir': 'US male, deeper',
+    'am_eric': 'US male, bright and expressive: closest to the competitor narrator (use speed 1.15-1.2)',
+    'am_michael': 'US male, steady explainer (calm, lower)', 'am_puck': 'US male, lively, playful', 'am_fenrir': 'US male, deeper',
     'am_onyx': 'US male, low', 'af_heart': 'US female, warm (best overall)', 'af_bella': 'US female, bright',
     'af_nicole': 'US female, soft and close', 'bm_george': 'UK male, documentary', 'bm_fable': 'UK male, storyteller',
     'bf_emma': 'UK female, calm',
