@@ -1,6 +1,6 @@
 ---
 name: ricks-clips-style
-description: Make funny true-story YouTube Shorts / TikToks / Reels in the Ricks Clips style — flat 2D cartoon people with thick ink outlines and big round white heads acting inside a sunny, saturated 3D small-town world, camera always moving, one-word captions, upbeat narration. Fully rendered in code on the user's computer: three.js in headless Chrome, a free local Kokoro voice (English), local Whisper word timings, $0, no API keys. Use whenever someone wants a funny true story, a clever con or loophole, "this guy did X", a Ricks Clips-style storytime cartoon short, or a video in this style, even from just a topic. 40-60 s · 9:16.
+description: Make funny, TRUE, animated "hidden reason" YouTube Shorts that compete with the Ricks Clips channel (@RicksClips3000) — 2D cartoon people with thick ink outlines and round heads acting inside 3D worlds that change every video, camera always moving, word-by-word captions, fast expressive narration. Built from a frame-by-frame study of the competitor's 30 latest videos (script formula, ~60 s / 220 words a minute, shot pacing, captions, -14 LUFS audio). Fully rendered in code: three.js in headless Chrome, free local Kokoro voice, local Whisper timings, no API keys. Use whenever someone wants a Ricks Clips-style short, a funny true story, a clever con or loophole, "why X is built that way", "only in Japan", or a video in this style from just a topic. ~60 s · 9:16.
 ---
 
 # Ricks Clips Style
@@ -10,7 +10,7 @@ animated shots, sound and music, rendered to MP4. **Everything is code**: three.
 2D cartoon cut-outs, headless Chrome capture, ffmpeg, a local voice, local Whisper word
 timing, numpy sound. No AI images or video, no API keys, no credits.
 
-**Read `references/master-playbook.md` before writing any script — it is the binding spec** (built from watching, transcribing and measuring the competitor's 30 latest videos: script beats, length, speech rate, voice, captions, shots, audio). `references/competitor-playbook.md` has the channel history and every title they already used.
+**Start with `references/owner-brief.md`** (who the owner is, the goal — beat Ricks Clips — and their fixed preferences). Then **read `references/master-playbook.md` before writing any script — it is the binding spec** (built from watching, transcribing and measuring the competitor's 30 latest videos: script beats, length, speech rate, voice, captions, shots, audio). `references/competitor-playbook.md` has the channel history and every title they already used.
 
 `SKILL` = the folder this file is in. Projects live in `~/faceless-shorts/<short-name>/`.
 The working renderer is bundled in `renderer/` — it renders as-is. **Read
